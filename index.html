@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>WeatherVerse AI Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>WeatherVerse</h1>
+                <p class="subtitle">
+                    Smart Weather Intelligence Dashboard
+                </p>
+            </div>
+
+            <button id="themeBtn" onclick="toggleTheme()">
+                🌙 Dark Mode
+            </button>
+
+        </header>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <input type="text" id="cityInput" placeholder="Masukkan nama kota..." onkeypress="
+    if(event.key==='Enter')
+    searchWeather()
+    ">
+
+            <button onclick="searchWeather()">
+                Cari Cuaca
+            </button>
+
+        </div>
+
+        <!-- CLOCK -->
+        <div id="clock"></div>
+
+        <!-- WEATHER DATA -->
+        <div id="weatherCard">
+
+            <div class="welcome-card">
+
+                <h2>👋 Selamat Datang</h2>
+
+                <p>
+                    Cari kota untuk melihat
+                    cuaca realtime, peta lokasi,
+                    grafik suhu dan AI Insight.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MAP -->
+        <div class="map-box" id="mapSection">
+        
+            <h2>🗺️ Lokasi Kota</h2>
+        
+            <div id="map"></div>
+        
+        </div>
+        
+        <div class="chart-box" id="chartSection">
+        
+            <h2>📈 Grafik Suhu 24 Jam</h2>
+        
+            <canvas id="tempChart"></canvas>
+        
+        </div>
+
+        <!-- HISTORY -->
+        <div class="history">
+        
+            <div class="history-header">
+        
+                <h2>📜 Riwayat Pencarian</h2>
+        
+                <button onclick="clearHistory()">
+                    🗑️ Hapus Semua
+                </button>
+        
+            </div>
+        
+            <ul id="historyList"></ul>
+        
+        </div>
+
+    <!-- Script -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
